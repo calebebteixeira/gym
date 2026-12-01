@@ -21,11 +21,12 @@ export default defineTreino({
       obs: 'Mão livre e joelho apoiados numa cadeira. Hoje com o cotovelo aberto, afastado do corpo, para pegar a parte de cima das costas.',
     },
     {
-      exercicio: 'woodchop',
+      exercicio: 'low_windmill',
       series: 3,
-      repeticoes: '10 cada lado',
+      repeticoes: '6 cada lado',
       carga: '16 kg',
       descanso: '60 s',
+      obs: 'Kettlebell na mão de baixo, o outro braço esticado para cima. Desça com as pernas retas e o kettlebell junto à parte de dentro da coxa, só até onde as costas continuam retas.',
     },
     {
       exercicio: 'farmers_carry',

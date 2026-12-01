@@ -28,11 +28,12 @@ export default defineTreino({
       obs: 'Segure a alça com as duas mãos, cotovelos junto ao corpo.',
     },
     {
-      exercicio: 'woodchop',
+      exercicio: 'low_windmill',
       series: 3,
-      repeticoes: '10 cada lado',
+      repeticoes: '6 cada lado',
       carga: '16 kg',
       descanso: '60 s',
+      obs: 'Kettlebell na mão de baixo, o outro braço esticado para cima. Desça com as pernas retas e o kettlebell junto à parte de dentro da coxa, só até onde as costas continuam retas.',
     },
   ],
 })
