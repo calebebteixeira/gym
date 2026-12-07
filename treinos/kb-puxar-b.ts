@@ -1,6 +1,6 @@
 import { defineTreino } from '../scripts/treino.ts'
 
-// Kettlebell-only week (`planos['semana-kettlebell']`): no pull-up bar.
+// Kettlebell-only sequence (`planos['semana-kettlebell']`): no pull-up bar.
 export default defineTreino({
   titulo: 'Puxar B',
   itens: [

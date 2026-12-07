@@ -22,34 +22,24 @@ export const treinos = {
   'kb-puxar-b': kbPuxarB,
 }
 
+const descricao = '5 treinos em sequência. A página lembra em qual você parou.'
 const nota =
   'Aqueça 5 minutos antes de cada treino. Quando fizer o máximo de repetições em todas as séries, suba a carga ou as repetições.'
 
-// Pages with several workouts, one tab each: `dist/<key>.html`.
+// Pages with several workouts done in sequence, one numbered tab each: `dist/<key>.html`. The file
+// names keep `semana` from when the workouts were tied to weekdays, so the published links hold.
 export const planos: Record<string, Plano<keyof typeof treinos>> = {
   semana: {
-    titulo: 'Treino da semana',
-    descricao: 'Kettlebell e barra fixa, 5 dias por semana.',
+    titulo: 'Kettlebell e barra fixa',
+    descricao,
     nota,
-    treinos: [
-      { dia: 'Seg', treino: 'puxar-a' },
-      { dia: 'Ter', treino: 'pernas-a' },
-      { dia: 'Qua', treino: 'empurrar' },
-      { dia: 'Qui', treino: 'puxar-b' },
-      { dia: 'Sex', treino: 'pernas-b' },
-    ],
+    treinos: ['puxar-a', 'pernas-a', 'empurrar', 'puxar-b', 'pernas-b'],
   },
-  // Same week without the pull-up bar. `empurrar` and `pernas-b` already use no bar.
+  // The same sequence without the pull-up bar. `empurrar` and `pernas-b` already use no bar.
   'semana-kettlebell': {
-    titulo: 'Treino da semana: só kettlebell',
-    descricao: 'Só kettlebell, sem barra fixa. 5 dias por semana.',
+    titulo: 'Só kettlebell',
+    descricao,
     nota,
-    treinos: [
-      { dia: 'Seg', treino: 'kb-puxar-a' },
-      { dia: 'Ter', treino: 'kb-pernas-a' },
-      { dia: 'Qua', treino: 'empurrar' },
-      { dia: 'Qui', treino: 'kb-puxar-b' },
-      { dia: 'Sex', treino: 'pernas-b' },
-    ],
+    treinos: ['kb-puxar-a', 'kb-pernas-a', 'empurrar', 'kb-puxar-b', 'pernas-b'],
   },
 }

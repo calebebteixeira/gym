@@ -38,10 +38,7 @@ const paginas = resolvidos.map(({ slug, treino, itens }) => ({
 }))
 for (const [slug, plano] of Object.entries(planos)) {
   if (slug in treinos) erros.push(`planos.${slug}: mesmo nome de um treino`)
-  const abas = plano.treinos.flatMap(({ dia, treino }) => {
-    const resolvido = resolvidos.find((r) => r.slug === treino)
-    return resolvido ? [{ dia, ...resolvido }] : []
-  })
+  const abas = plano.treinos.flatMap((treino) => resolvidos.filter((r) => r.slug === treino))
   paginas.push({ arquivo: `${slug}.html`, html: renderizarPlano(plano, abas) })
 }
 

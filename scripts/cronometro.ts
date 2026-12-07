@@ -1,4 +1,4 @@
-// One of the two scripts on a page (the other is `autoplay.ts`): a start button on timed sets
+// One of the scripts on a page (see `html.ts` for the others): a start button on timed sets
 // (`20–30 s`). `html.ts` inlines the source of this function with `toString()` (Node has already
 // stripped the types), so it runs in the browser and must not use anything from outside its own
 // body.

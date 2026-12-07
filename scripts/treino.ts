@@ -22,12 +22,12 @@ export function defineTreino(treino: Treino): Treino {
   return treino
 }
 
-/** Several workouts on one page, one tab each. `treino` is a key of `treinos` in `treinos/index.ts`. */
+/** Several workouts done in sequence, on one page, one tab each. `treino` is a key of `treinos` in `treinos/index.ts`. */
 export interface Plano<Slug extends string = string> {
   titulo: string
   descricao?: string
   /** Standing guidance for every workout of the plan, shown once at the end of the page. */
   nota?: string
-  /** `dia` is the short tab label: `Seg`, `Ter`. */
-  treinos: { dia: string; treino: Slug }[]
+  /** In the order they are done: workout 1, 2, … then 1 again. Tabs are numbered, not dated. */
+  treinos: Slug[]
 }

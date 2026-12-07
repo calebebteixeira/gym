@@ -1,7 +1,7 @@
 // Renders workouts as self-contained HTML pages with inline CSS, so a file opens on its own when
-// sent over WhatsApp. The page works without JavaScript. Its two scripts are the set timer
-// (`cronometro.ts`, added when a workout has timed sets) and the one that plays each video while it
-// is on screen (`autoplay.ts`). The only remote resources are the MuscleWiki videos, with
+// sent over WhatsApp. The page works without JavaScript. Its three scripts are the set timer
+// (`cronometro.ts`, added when a workout has timed sets), the one that plays each video while it is
+// on screen (`autoplay.ts`) and the one that remembers the selected workout (`treino-atual.ts`). The only remote resources are the MuscleWiki videos, with
 // MuscleWiki's watermark, played from this repository's copy or from musclewiki.com; the footer
 // links to musclewiki.com.
 import { autoplay } from './autoplay.ts'
@@ -10,6 +10,7 @@ import { corpo, spriteCorpo } from './corpo.ts'
 import { cronometro } from './cronometro.ts'
 import { duracaoEstimada, tempoDaSerie } from './duracao.ts'
 import { copia, miniatura, type ExercicioMuscleWiki } from './musclewiki-dados.ts'
+import { treinoAtual } from './treino-atual.ts'
 import type { ItemTreino, Plano, Treino } from './treino.ts'
 
 export interface ItemResolvido {
@@ -22,7 +23,6 @@ type Modelo = NonNullable<Treino['modelo']>
 
 /** One tab of a multi-workout page. */
 export interface Aba {
-  dia: string
   slug: string
   treino: Treino
   itens: ItemResolvido[]
@@ -256,7 +256,7 @@ body {
   user-select: none;
   touch-action: manipulation;
 }
-.aba-dia { font-weight: 700; }
+.aba-num { font-size: var(--fonte-item); font-weight: 700; }
 .aba-nome {
   max-inline-size: 100%;
   overflow: hidden;
@@ -548,7 +548,7 @@ ${spriteCorpo(modelos)}
 <main class="pagina">
 ${principal}
 </main>
-${principal.includes('class="cronometro"') ? `<script>(${cronometro.toString()})()</script>\n` : ''}${principal.includes('class="item-video"') ? `<script>(${autoplay.toString()})()</script>\n` : ''}<footer class="rodape">Vídeos: <a href="https://musclewiki.com">MuscleWiki</a> · Mapa muscular: <a href="https://github.com/PerspicaciousGuy/Open-Muscle-Map">Open Muscle Map</a></footer>
+${principal.includes('class="cronometro"') ? `<script>(${cronometro.toString()})()</script>\n` : ''}${principal.includes('class="aba-radio') ? `<script>(${treinoAtual.toString()})()</script>\n` : ''}${principal.includes('class="item-video"') ? `<script>(${autoplay.toString()})()</script>\n` : ''}<footer class="rodape">Vídeos: <a href="https://musclewiki.com">MuscleWiki</a> · Mapa muscular: <a href="https://github.com/PerspicaciousGuy/Open-Muscle-Map">Open Muscle Map</a></footer>
 </body>
 </html>
 `
@@ -558,7 +558,7 @@ export function renderizar(treino: Treino, itens: ItemResolvido[]): string {
   return documento(treino.titulo, conteudo(treino, itens, 1, 'ex'), [treino.modelo ?? 'male'])
 }
 
-// Tabs without JavaScript: one radio per workout, placed before the tab bar and the workouts so
+// Tabs numbered in the order the workouts are done. They work without JavaScript: one radio per workout, placed before the tab bar and the workouts so
 // `:checked ~` can show the matching workout and highlight its tab.
 export function renderizarPlano(plano: Plano, abas: Aba[]): string {
   const radios = abas
@@ -572,9 +572,7 @@ export function renderizarPlano(plano: Plano, abas: Aba[]): string {
   const rotulos = abas
     .map(
       (aba, i) =>
-        `<label class="aba aba-${i}" for="aba-${esc(aba.slug)}"><span class="aba-dia">${esc(
-          aba.dia,
-        )}</span><span class="aba-nome">${esc(aba.treino.titulo)}</span></label>`,
+        `<label class="aba aba-${i}" for="aba-${esc(aba.slug)}"><span class="aba-num">${i + 1}</span><span class="aba-nome">${esc(aba.treino.titulo)}</span></label>`,
     )
     .join('\n')
   const secoes = abas
